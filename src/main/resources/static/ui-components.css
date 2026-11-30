@@ -41,6 +41,23 @@
 .ui-item-row > * { min-width:0; overflow-wrap:anywhere; }.ui-item-row:hover { background:#edf6fa; text-decoration:none; border-color:var(--accent); }.ui-item-row > :last-child { color:var(--accent); font-weight:650; }
 .data-table > thead > tr > th,.data-table > tbody > tr > td,.data-table > tbody > tr > th { padding:14px 10px; border-bottom:1px solid var(--line); vertical-align:top; text-align:left; }
 .data-table > thead > tr > th { color:var(--muted); font-size:12px; }
+.data-table { table-layout:fixed; min-width:640px; width:100%; }
+.data-table:has(thead th:nth-child(7)) { min-width:1050px; }
+.data-table:has(thead th:nth-child(10)) { min-width:1440px; }
+.data-table td,.data-table th { overflow-wrap:anywhere; word-break:normal; }
+.data-table td:empty::before { content:'—'; color:var(--muted); }
+.table-scroll { max-width:100%; min-width:0; overscroll-behavior-x:contain; }
+.ui-table--evidence { min-width:1000px; }.ui-table--evidence th:last-child { width:90px; }
+.ui-table--logs { min-width:820px; }.ui-table--logs th:first-child { width:185px; }.ui-table--logs th:nth-child(2) { width:160px; }
+.ui-identifier { display:block; font:12px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace; white-space:pre-wrap; overflow-wrap:anywhere; word-break:break-all; user-select:text; }
+.ui-value-tools,.ui-value-toolbar { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-block:6px; min-width:0; }
+.ui-value-toolbar > span:first-child { flex:1 1 180px; }
+.ui-value-button { min-height:32px; padding:3px 8px; font-size:12px; }
+.ui-timestamp { white-space:pre-line; font-variant-numeric:tabular-nums; }
+pre { max-width:100%; min-width:0; overflow:auto; tab-size:2; }
+.data-table pre { margin:0; white-space:pre-wrap; overflow-wrap:anywhere; max-height:28rem; }
+.ui-code-output { max-height:32rem; overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; font:12px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace; }
+textarea.ui-control { height:auto; min-height:6rem; resize:vertical; }
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,.ui-button:focus-visible,.ui-control:focus-visible { outline:3px solid var(--ui-focus); outline-offset:3px; }
 .term-label { min-width:0; overflow-wrap:anywhere; }
 .app-topbar { height:auto; }

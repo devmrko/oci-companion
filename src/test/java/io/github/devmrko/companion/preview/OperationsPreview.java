@@ -45,7 +45,10 @@ public class OperationsPreview {
             when(operations.pipelines(any())).thenReturn(List.of(new DeploymentRuns.Pipeline("preview-pipeline","주문 API · 검증 환경","ACTIVE")));
             when(operations.history(any(),anyString(),anyString())).thenReturn(new DeploymentRuns.History(List.of(success,failed),""));
             when(operations.status(any(),anyString(),anyString())).thenAnswer(i->i.getArgument(2).equals("preview-failed")?failed:success);
-            when(operations.logs(any(),anyString(),anyString(),anyString(),anyString())).thenReturn(new BuildLogs.Page("READY","샘플 로그",List.of(new BuildLogs.Line("2026-11-30T05:00:00Z","Deploy","UI preview — no deployment executed")),"",""));
+            when(operations.logs(any(),anyString(),anyString(),anyString(),anyString())).thenReturn(new BuildLogs.Page("READY","샘플 로그",List.of(
+                new BuildLogs.Line("2026-11-30T05:00:00.123456789Z","Deploy","Artifact snapshot: {\"name\":\"한글 검증\",\"id\":900719925474099312345,\"same\":1,\"same\":2,\"items\":[null,false,0,\"\"],\"escaped\":\"quote\\\" braces{}\",\"html\":\"<img src=x onerror=alert(1)>\"}"),
+                new BuildLogs.Line("2026-11-30T05:00:01Z","Deploy","Partial snapshot: {\"key\":\"provider cut"),
+                new BuildLogs.Line("2026-11-30T05:00:02Z","Deploy","UI preview — no deployment executed")),"",""));
             when(operations.prepare(any(),any())).thenAnswer(i->{
                 var target=(DeploymentOperations.Target)i.getArgument(1);
                 var plan=new DeploymentRuns.Plan(target.pipeline(),"주문 API","검증 환경",List.of("preview-instance"),"preview");

@@ -24,6 +24,8 @@ jobs:
         with:
           node-version: '22'
       - name: Verify read-only refresh behavior
-        run: node --test scripts/read-only-refresh.test.mjs
+        run: node --test scripts/read-only-refresh.test.mjs scripts/value-format.test.mjs
+      - name: Audit every table and value block
+        run: python3 scripts/audit-ui-values.py
       - name: Verify without OCI credentials
         run: ./scripts/build.sh

@@ -1,6 +1,6 @@
 (() => {
   function element(tag, text, cls) {
-    const node=document.createElement(tag);if(text!==undefined)node.textContent=text;if(cls)node.className=cls;return node;
+    const node=document.createElement(tag);if(text!==undefined)node.textContent=text;if(cls)node.className=cls;if(tag==='pre')node.dataset.valueFormat='plain';if(tag==='th')node.scope='col';return node;
   }
   window.CompanionPmdReports={render(reports=[]) {
     const root=document.getElementById('pmd-reports');if(!root)return;root.replaceChildren();

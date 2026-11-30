@@ -60,6 +60,8 @@ class CommonOperationsUiWebTest {
   mvc.perform(get("/ui-components.css")).andExpect(status().isOk())
    .andExpect(content().contentTypeCompatibleWith("text/css"))
    .andExpect(content().string(containsString(".ui-page-header")));
+  mvc.perform(get("/value-display.js")).andExpect(status().isOk()).andExpect(content().string(containsString("renderPre")));
+  mvc.perform(get("/value-format.js")).andExpect(status().isOk()).andExpect(content().string(containsString("prettyJson")));
   mvc.perform(get("/deployments/runs")).andExpect(status().is3xxRedirection());
   mvc.perform(get("/agents/connections")).andExpect(status().is3xxRedirection());
  }
