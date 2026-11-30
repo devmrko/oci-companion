@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="ko" xmlns:th="http://www.thymeleaf.org"><head th:replace="~{layout :: head('빌드 · Functions')}"></head><body>
-<header th:replace="~{layout :: header}"></header><main class="catalog-shell page-content app-content"><div th:replace="~{layout :: notice}"></div>
-<h1>빌드</h1><nav th:replace="~{build-projects :: tabs}"></nav>
+<header th:replace="~{layout :: header}"></header><main class="catalog-shell page-content app-content ui-page ui-workspace"><div th:replace="~{layout :: notice}"></div>
+<header th:replace="~{fragments/ui :: heading('Functions 빌드 환경')}"></header><nav th:replace="~{build-projects :: tabs}"></nav>
 <nav class="build-flow" aria-label="Functions 빌드 흐름" th:if="${tab == 'execute' or tab == 'history'}">
 <a class="build-flow-step" th:classappend="${tab == 'environments'} ? 'is-current'" th:href="${buildTask != null} ? @{/builds/tasks(view='new',edit=${buildTask.id()})} : @{/builds/tasks}"><span class="build-flow-number">1</span>작업 설정</a><span class="build-flow-arrow" aria-hidden="true">→</span>
 <a class="build-flow-step" th:classappend="${tab == 'execute'} ? 'is-current'" th:href="@{/builds/functions(view='execute',application=${functionApplication},function=${function})}"><span class="build-flow-number">2</span>실행</a><span class="build-flow-arrow" aria-hidden="true">→</span>

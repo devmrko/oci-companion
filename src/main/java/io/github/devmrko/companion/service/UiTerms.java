@@ -22,6 +22,22 @@ public class UiTerms {
    case "IN_PROGRESS" -> new Status("진행 중 (IN_PROGRESS)","info");
    case "CANCELING" -> new Status("취소 중 (CANCELING)","warning");
    case "CANCELED" -> new Status("취소됨 (CANCELED)","neutral");
+   case "CHECKING" -> new Status("릴리스 확인 중 (CHECKING)","info");
+   case "WAITING_CHECKS" -> new Status("검사 대기 (WAITING_CHECKS)","warning");
+   case "WAITING_SOURCE" -> new Status("소스 동기화 대기 (WAITING_SOURCE)","warning");
+   case "BUILD_SUBMITTING" -> new Status("빌드 요청 확인 중 (BUILD_SUBMITTING)","warning");
+   case "BUILDING" -> new Status("빌드 진행 중 (BUILDING)","info");
+   case "DEPLOY_SUBMITTING" -> new Status("배포 요청 확인 중 (DEPLOY_SUBMITTING)","warning");
+   case "DEPLOYING" -> new Status("배포 확인 중 (DEPLOYING)","info");
+   case "DEPLOYED" -> new Status("배포 요청됨 (DEPLOYED)","info");
+   case "VERIFIED" -> new Status("버전·Ready 확인 (VERIFIED)","success");
+   case "COMPLETED" -> new Status("완료 (COMPLETED)","neutral");
+   case "SUCCESS" -> new Status("성공 (SUCCESS)","success");
+   case "FAILURE" -> new Status("실패 (FAILURE)","danger");
+   case "MISSING" -> new Status("미실행·결과 없음 (MISSING)","warning");
+   case "SKIPPED" -> new Status("건너뜀 (SKIPPED)","warning");
+   case "활성" -> new Status("활성","success");
+   case "BLOCKED" -> new Status("설정 확인 필요 (BLOCKED)","danger");
    default -> new Status(Objects.toString(state,"미확인"),"neutral");
   };
  }

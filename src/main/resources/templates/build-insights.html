@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="ko" xmlns:th="http://www.thymeleaf.org"><head th:replace="~{layout :: head('실행 요약·비교')}"></head><body>
-<header th:replace="~{layout :: header}"></header><main class="catalog-shell page-content app-content">
-<div th:replace="~{layout :: notice}"></div><h1>실행 요약·비교</h1>
+<header th:replace="~{layout :: header}"></header><main class="catalog-shell page-content app-content ui-page ui-workspace">
+<div th:replace="~{layout :: notice}"></div><header th:replace="~{fragments/ui :: heading('실행 요약·비교')}"></header>
 <div class="form-toolbar"><a class="ui-button" th:href="@{/builds(tab='history',pipeline=${pipeline})}">실행 이력</a></div>
 <p class="notice" th:if="${insightError != null}" th:text="${insightError}"></p>
 <section class="card section-stack" th:if="${summary != null}"><h2>파이프라인 요약</h2>

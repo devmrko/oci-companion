@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="ko" xmlns:th="http://www.thymeleaf.org"><head th:replace="~{layout :: head('VM 사양 변경')}"></head><body><header th:replace="~{layout :: header}"></header>
-<main class="catalog-shell page-content app-content section-stack"><div th:replace="~{layout :: notice}"></div>
-<div class="form-toolbar"><h1>VM 사양 변경</h1><a class="ui-button" th:href="@{/environments(tab='vms',instance=${sizing.instance()})}">VM 상세</a><a class="ui-button" th:href="@{/environments/sizing(instance=${sizing.instance()})}">새로 조회</a></div>
+<main class="catalog-shell page-content app-content section-stack ui-page ui-workspace"><div th:replace="~{layout :: notice}"></div>
+<div class="form-toolbar"><header th:replace="~{fragments/ui :: heading('VM 사양 변경')}"></header><a class="ui-button" th:href="@{/environments(tab='vms',instance=${sizing.instance()})}">VM 상세</a><a class="ui-button" th:href="@{/environments/sizing(instance=${sizing.instance()})}">새로 조회</a></div>
 <p class="task-selection-summary" th:text="${sizing.name() + ' · ' + sizing.state() + ' · ' + sizing.shape()}"></p>
 <section class="card section-stack" th:if="${change != null}"><h2>변경 확인</h2>
 <p th:if="${volumeBefore == null}" th:text="${'OCPU: ' + sizing.cpu() + ' → ' + change.cpu() + ' · 메모리: ' + sizing.memory() + ' → ' + change.memory() + ' GB'}"></p>

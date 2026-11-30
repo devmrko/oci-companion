@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="ko" xmlns:th="http://www.thymeleaf.org"><head th:replace="~{layout :: head('알림 채널')}"></head><body>
 <header th:replace="~{layout :: header}"></header>
-<main class="catalog-shell page-content app-content"><div th:replace="~{layout :: notice}"></div><h1><span th:replace="~{ui-help :: term('topic')}"></span></h1>
+<main class="catalog-shell page-content app-content ui-page ui-workspace"><div th:replace="~{layout :: notice}"></div><th:block th:with="screenTitle=${@uiTerms.get('topic').displayName()}"><header th:replace="~{fragments/ui :: heading(${screenTitle})}"></header></th:block>
 
 <section class="card"><h2>알림 주제와 로그</h2>
 <dl class="build-facts">

@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ko" xmlns:th="http://www.thymeleaf.org"><head th:replace="~{layout :: head('프로젝트 설정')}"></head><body><header th:replace="~{layout :: header}"></header><main class="narrow page-content app-content"><div th:replace="~{layout :: notice}"></div><a href="/">← 프로젝트</a><h1 th:text="${workspace == null ? '프로젝트 등록' : '프로젝트 설정'}"></h1>
+<!DOCTYPE html><html lang="ko" xmlns:th="http://www.thymeleaf.org"><head th:replace="~{layout :: head('프로젝트 설정')}"></head><body><header th:replace="~{layout :: header}"></header><main class="narrow page-content app-content ui-page ui-workspace"><div th:replace="~{layout :: notice}"></div><a href="/">← 프로젝트</a><header th:replace="~{fragments/ui :: heading(${workspace == null ? '프로젝트 등록' : '프로젝트 설정'})}"></header>
 <p class="muted">저장하면 로컬 설정만 변경됩니다. OCI 리소스나 저장소 파일을 자동 변경하지 않습니다.</p>
 <form th:action="@{/projects}" method="post" class="card form-grid"><input type="hidden" name="id" th:value="${workspace?.id()}">
 <label class="form-field">프로젝트 이름<input name="name" required maxlength="100" placeholder="DB Companion" th:value="${workspace?.name()}" class="ui-control"></label>

@@ -3,9 +3,11 @@
   <div class="ui-heading-copy"><h1 th:text="${title}"></h1><p th:if="${!#strings.isEmpty(description)}" th:text="${description}"></p></div>
   <div class="ui-actions"><th:block th:replace="${actions}"></th:block></div>
 </header>
+<header th:fragment="heading(title)" class="ui-page-header"><div class="ui-heading-copy"><h1 th:text="${title}"></h1></div></header>
 <div th:fragment="sectionHeader(title, actions)" class="ui-section-header"><h2 th:text="${title}"></h2><div class="ui-actions"><th:block th:replace="${actions}"></th:block></div></div>
 <a th:fragment="link(label, url, primary)" class="ui-button" th:classappend="${primary?'primary':''}" th:href="${url}" th:text="${label}"></a>
 <span th:fragment="status(state)" class="ui-status" th:with="status=${@uiTerms.status(state)}" th:attr="data-tone=${status.tone()}" th:text="${status.label()}"></span>
+<a th:fragment="tab(label, url, active)" class="ui-tab" th:classappend="${active?'is-active':''}" th:attr="aria-current=${active?'page':null}" th:href="${url}" th:text="${label}"></a>
 <a th:fragment="listItem(url, title, meta, description, action)" class="ui-item-row" th:href="${url}"><strong th:text="${title}"></strong><span th:text="${meta}"></span><span th:text="${description}"></span><span th:text="${action}"></span></a>
 <section th:fragment="empty(title, description, actions)" class="ui-empty section-stack"><h2 th:text="${title}"></h2><p th:text="${description}"></p><div class="ui-actions"><th:block th:replace="${actions}"></th:block></div></section>
 <label th:fragment="textField(name, label, type, limit, placeholder, required)" class="form-field">

@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="ko" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{layout :: head('경보 상세')}"></head><body><header th:replace="~{layout :: header}"></header>
-<main class="catalog-shell page-content app-content section-stack"><div th:replace="~{layout :: notice}"></div>
-<nav aria-label="현재 위치"><a href="/monitoring/alarms">운영 경보</a> / 상세</nav><h1>경보 상세</h1>
+<main class="catalog-shell page-content app-content section-stack ui-page ui-workspace"><div th:replace="~{layout :: notice}"></div>
+<nav aria-label="현재 위치"><a href="/monitoring/alarms">운영 경보</a> / 상세</nav><header th:replace="~{fragments/ui :: heading('경보 상세')}"></header>
 <section class="card" role="alert" th:if="${alarmError!=null}"><h2>현재 범위에서 미확인</h2><p th:text="${alarmError}"></p><a class="ui-button" href="/monitoring/alarms">목록 다시 조회</a></section>
 <th:block th:if="${rule!=null}">
 <section class="card section-stack"><h2 th:text="${rule.name()}"></h2><p><span th:replace="~{monitoring-fragments :: state(${rule.evaluation()})}"></span> <span th:text="${rule.evaluation().severity()}"></span></p><p th:text="${rule.evaluationNotice()}"></p><p class="small muted">조회 시각(UTC) <time th:datetime="${rule.observedAt()}" th:text="${rule.observedAt()}"></time></p><div class="form-toolbar"><a class="ui-button" th:href="@{/monitoring/alarms/{id}(id=${rule.id()})}">상세 새로 조회</a><a class="ui-button" th:href="${nativeAlarmUrl}" target="_blank" rel="noopener noreferrer">OCI에서 경보 열기 ↗</a></div></section>

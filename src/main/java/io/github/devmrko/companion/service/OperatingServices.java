@@ -62,6 +62,12 @@ public class OperatingServices {
   entry=new Entry(r,i,connection,environment.clusterId(),listName,rules,entry.revision());var entries=new ArrayList<>(list(c));entries.removeIf(x->x.registration().name().equals(r.name()));if(entries.size()>=100)throw Errors.INVALID.exception();entries.add(entry);save(key(c),entries);return entry;
  }
  public BuildPlan prepareBuild(DeploymentOperations.Context c,String name,String commit){if(commit==null||!commit.matches("[a-f0-9]{40}"))throw Errors.INVALID.exception();var e=get(c,name);var r=e.registration();var src=source(c,r.source());var plan=builds.preview(c.connection(),c.region(),c.compartment(),new ArmBuilds.Input(r.builder(),src.resourceId(),commit,e.deployment().repository(),name+"-"+commit.substring(0,Math.min(12,commit.length()))+"-"+UUID.randomUUID().toString().substring(0,8),r.dockerfile(),r.testCommand()));return new BuildPlan(e,commit,plan);}
+ public BuildPlan prepareReleaseBuild(DeploymentOperations.Context c,String name,String tag,String commit){
+  var e=get(c,name);var src=source(c,e.registration().source());
+  if(ReleaseVersion.parse(tag).isEmpty()||commit==null||!commit.matches("[a-f0-9]{40}"))throw Errors.INVALID.exception();
+  if(!versions.hasCommit(c.connection(),c.region(),c.compartment(),src,commit))throw new IllegalStateException("등록 OCI 소스의 릴리스 커밋을 확인하지 못했습니다. 소스 동기화·읽기 권한을 확인하세요.");
+  return prepareBuild(c,name,commit);
+ }
  public synchronized Release build(DeploymentOperations.Context c,BuildPlan plan){
   if(!get(c,plan.service().registration().name()).equals(plan.service()))throw Errors.BUILD_CHANGED.exception();
   String run=builds.start(c.connection(),c.region(),c.compartment(),plan.build(),"",new char[0]);var release=new Release(UUID.randomUUID().toString(),plan.service(),plan.commit(),run,"","BUILDING","");save(key(c)+"\n"+release.id(),release);remember(c,release);return release;

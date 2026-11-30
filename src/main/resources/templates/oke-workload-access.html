@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="ko" xmlns:th="http://www.thymeleaf.org"><head th:replace="~{layout :: head('앱 OCI 권한 점검')}"></head><body><header th:replace="~{layout :: header}"></header>
-<main class="catalog-shell page-content app-content section-stack"><div th:replace="~{layout :: notice}"></div><h1>앱 OCI 권한 점검</h1>
+<main class="catalog-shell page-content app-content section-stack ui-page ui-workspace"><div th:replace="~{layout :: notice}"></div><header th:replace="~{fragments/ui :: heading('앱 OCI 권한 점검')}"></header>
 <nav class="build-tabs"><a class="build-tab" href="/deployments/oke/configure">OKE 배포</a><a class="build-tab is-active" href="/deployments/oke/access">앱 OCI 권한</a></nav>
 <p class="task-selection-summary">대상 선택 → 정책 확인 → 검증 Pod 실행 → 결과 확인</p>
 <p class="notice" th:if="${setupError != null}" th:text="${setupError}"></p>

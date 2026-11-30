@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="ko" xmlns:th="http://www.thymeleaf.org"><head th:replace="~{layout :: head('빌드')}"></head><body>
-<header th:replace="~{layout :: header}"></header><main class="catalog-shell page-content app-content ui-page">
+<header th:replace="~{layout :: header}"></header><main class="catalog-shell page-content app-content ui-page ui-workspace">
 <nav class="ui-actions" aria-label="현재 위치"><a href="/builds/tasks">빌드 작업</a><span aria-hidden="true">/</span><span th:text="${tab == 'history' ? '실행 이력' : tab == 'pipelines' ? '파이프라인 설정' : '실행 설정'}"></span></nav>
 <th:block th:with="buildTitle=${tab == 'history' ? '빌드 실행 이력' : tab == 'pipelines' ? '빌드 파이프라인 설정' : '빌드 실행 설정'}"><header th:replace="~{fragments/ui :: pageHeader(${buildTitle}, '', ~{::#build-page-actions})}"><div id="build-page-actions" class="ui-actions">
 <a class="ui-button" th:if="${tab != 'execute' and !#strings.isEmpty(pipeline)}" th:href="@{/builds(tab='execute',pipeline=${pipeline})}">새 실행 설정</a>

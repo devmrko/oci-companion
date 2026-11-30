@@ -41,6 +41,9 @@ OCI_CONFIG_FILE=/absolute/path/config PORT=8092 ./scripts/run.sh
 - 루프백 바인딩, CSRF, 세션 분리, 이전 화면의 범위 변경 감지.
 
 소스 등록 자체는 로컬 참조 저장입니다. Git 인증과 OCI 외부 연결은 별도 설정입니다.
+
+등록한 운영 서비스는 [GitHub Release 자동 배포·보고서](docs/service-release-automation.md)를 설정할 수 있습니다. 새 버전의 고정 커밋과 필수 검사 통과를 확인한 뒤 기존 ARM 빌드·OKE 배포를 실행합니다. 기본값은 비활성이며 서비스별 동의가 필요합니다.
+
 DEFAULT 프로파일의 실제 인증·리전·구획·DevOps 목록 조회를 검증했습니다.
 검증 범위: us-ashburn-1 접근 가능 구획 307개. 프로젝트 3개·저장소 5개 조회.
 빌드는 [6개 언어 x86 컨테이너 예제](examples/rest-hello/README.md)와 Registry 전달·로그·보고서를 실제 검증했습니다. 배포 대상별 검증은 별도입니다.
