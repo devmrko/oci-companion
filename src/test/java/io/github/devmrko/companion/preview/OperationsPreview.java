@@ -2,6 +2,8 @@ package io.github.devmrko.companion.preview;
 
 import io.github.devmrko.companion.Application;
 import io.github.devmrko.companion.adapter.AgentConnectionRegistry;
+import io.github.devmrko.companion.adapter.AgentHealth;
+import io.github.devmrko.companion.adapter.OkeWorkloadHealth;
 import io.github.devmrko.companion.domain.Models.Connection;
 import io.github.devmrko.companion.port.*;
 import java.time.Instant;
@@ -26,6 +28,32 @@ public class OperationsPreview {
     }
     @TestConfiguration
     static class Fixtures {
+        @Bean @Primary AgentHealth previewHealth() {
+            var health=mock(AgentHealth.class);
+            when(health.check(any(),anyString(),anyString(),anyString())).thenReturn(new AgentHealth.Status("UP","2.8.1",Instant.now().toString()));
+            return health;
+        }
+        @Bean @Primary OkeWorkloadHealth previewWorkloads() {
+            var workloads=mock(OkeWorkloadHealth.class);
+            when(workloads.check(any(),anyString(),anyString(),anyString(),anyInt())).thenReturn(new OkeWorkloadHealth.Status("미설정","","",0,0,0,Instant.now().toString(),"",List.of()));
+            return workloads;
+        }
+        @Bean @Primary DeploymentOperations previewDeployments() {
+            var operations=mock(DeploymentOperations.class);
+            var success=new DeploymentRuns.Run("preview-success","주문 API · 2026-11-30 14:00","SUCCEEDED","샘플 결과 · OCI 실행 완료 및 이미지 확인",List.of(new DeploymentRuns.Step("Deploy","orders-api","이미지 적용","SUCCEEDED")));
+            var failed=new DeploymentRuns.Run("preview-failed","주문 API · 2026-11-30 13:40","FAILED","샘플 결과 · 배포 단계 실패");
+            when(operations.pipelines(any())).thenReturn(List.of(new DeploymentRuns.Pipeline("preview-pipeline","주문 API · 검증 환경","ACTIVE")));
+            when(operations.history(any(),anyString(),anyString())).thenReturn(new DeploymentRuns.History(List.of(success,failed),""));
+            when(operations.status(any(),anyString(),anyString())).thenAnswer(i->i.getArgument(2).equals("preview-failed")?failed:success);
+            when(operations.logs(any(),anyString(),anyString(),anyString(),anyString())).thenReturn(new BuildLogs.Page("READY","샘플 로그",List.of(new BuildLogs.Line("2026-11-30T05:00:00Z","Deploy","UI preview — no deployment executed")),"",""));
+            when(operations.prepare(any(),any())).thenAnswer(i->{
+                var target=(DeploymentOperations.Target)i.getArgument(1);
+                var plan=new DeploymentRuns.Plan(target.pipeline(),"주문 API","검증 환경",List.of("preview-instance"),"preview");
+                var assessment=new DeploymentOperations.Assessment(target,Instant.now(),plan,null,List.of(),List.of(),null,List.of());
+                return new DeploymentOperations.Prepared("",Instant.now().plusSeconds(300),assessment);
+            });
+            return operations;
+        }
         @Bean @Primary CloudConnection previewConnection() {
             var cloud = mock(CloudConnection.class);
             when(cloud.profiles()).thenReturn(List.of("UI-PREVIEW"));
@@ -46,7 +74,7 @@ public class OperationsPreview {
                 "preview-app", "주문 API", "검증", "spring-actuator-v1", "http://127.0.0.1:1", "none",
                 CONNECTION.profile(), CONNECTION.tenancy(), CONNECTION.user(), "ap-seoul-1", "preview-tenancy", List.of(), settings.get());
             when(registry.list(any(), anyString(), anyString())).thenReturn(List.of(app.get()));
-            when(registry.credentials(any(), anyString(), anyString())).thenReturn(List.of());
+            when(registry.credentials(any(), anyString(), anyString())).thenReturn(List.of(new AgentConnectionRegistry.Credential("preview-reference","검토용 인증 참조","not-a-token-file",CONNECTION.profile(),CONNECTION.tenancy(),CONNECTION.user(),"ap-seoul-1","preview-tenancy")));
             when(registry.get(any(), anyString(), anyString(), eq("preview-app"))).thenAnswer(i -> app.get());
             doAnswer(i -> { settings.set(i.getArgument(4)); return null; }).when(registry).observability(any(), anyString(), anyString(), eq("preview-app"), any());
             return registry;

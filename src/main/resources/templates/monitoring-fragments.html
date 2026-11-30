@@ -1,1 +1,1 @@
-<!DOCTYPE html><html lang="ko" xmlns:th="http://www.thymeleaf.org"><body><th:block th:fragment="state(alarm)"><span class="alarm-state" th:attr="data-state=${alarm.state()}" th:text="${alarm.state()=='FIRING'?'발생 · FIRING':alarm.state()=='OK'?'조건 미충족 · OK':alarm.state()=='DISABLED'?'규칙 비활성':'미확인'}"></span></th:block></body></html>
+<!DOCTYPE html><html lang="ko" xmlns:th="http://www.thymeleaf.org"><body><th:block th:fragment="state(alarm)"><span th:replace="~{fragments/ui :: status(${alarm.state()})}"></span></th:block></body></html>

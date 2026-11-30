@@ -1,9 +1,9 @@
 <!DOCTYPE html><html lang="ko" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{layout :: head('운영 경보')}"></head><body>
 <header th:replace="~{layout :: header}"></header>
-<main class="catalog-shell page-content app-content section-stack">
+<main class="catalog-shell page-content app-content ui-page">
 <div th:replace="~{layout :: notice}"></div>
-<div class="alarm-heading"><div><h1>운영 경보</h1><p>현재 리전·구획의 OCI Monitoring 평가 상태입니다. 앱별 전체 정상 여부와는 구분합니다.</p></div><a class="ui-button" th:href="@{/monitoring/alarms(state=${filter},refresh=${refresh})}">새로 조회</a></div>
+<th:block th:with="alarmTitle=${@uiTerms.get('alarm').displayName()}"><header th:replace="~{fragments/ui :: pageHeader(${alarmTitle}, '현재 리전·구획의 OCI Monitoring 평가 상태입니다. 앱 전체 상태와는 구분합니다.', ~{::#alarm-actions})}"><div id="alarm-actions" class="ui-actions"><a class="ui-button" th:href="@{/monitoring/alarms(state=${filter},refresh=${refresh})}">새로 조회</a></div></header></th:block>
 <nav class="form-toolbar" aria-label="모니터링 화면"><a href="/agents/connections">앱 상태·APM</a><a href="/builds?tab=topics">알림 주제</a></nav>
 <form method="get" action="/monitoring/alarms" class="card form-toolbar"><label class="form-field">경보 평가 상태<select class="ui-control" name="state"><option value="ALL" th:selected="${filter=='ALL'}">전체 상태</option><option value="FIRING" th:selected="${filter=='FIRING'}">발생 · FIRING</option><option value="OK" th:selected="${filter=='OK'}">조건 미충족 · OK</option></select></label><label class="form-field"><span><input type="checkbox" name="refresh" value="true" th:checked="${refresh}"> 이 화면에서 30초마다 조회</span></label><button class="ui-button">조회</button></form>
 <section class="card section-stack" th:if="${alarmError != null}" role="alert"><h2>조회 실패 · 상태 미확인</h2><p th:text="${alarmError}"></p><p>조회 실패를 경보 0건이나 정상으로 판정하지 않습니다.</p><a href="https://docs.oracle.com/en-us/iaas/Content/Monitoring/Tasks/list-alarm-status.htm" target="_blank" rel="noopener noreferrer">OCI 경보 조회·권한 안내</a></section>

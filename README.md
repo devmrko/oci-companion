@@ -83,6 +83,7 @@ DB Companion과 같은 좌측 그룹 메뉴·접기/펼치기·상단 연결 정
 ## 개발
 
 - [CI/CD·모니터링 40개 기능 비교·공백·보강](docs/design/cicd-monitoring-baseline.md)
+- [공통 HTML·CSS·용어와 배포 화면 구성](docs/design/common-ui-layout.md)
 - [운영 경보와 APM 수집 확인](docs/monitoring-alarms.md)
 - [설계](docs/design/resource-catalog.md)
 - [CI/CD 품질 기준·완료 조건](docs/design/cicd-quality-criteria.md)

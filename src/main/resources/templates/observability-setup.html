@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="ko" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{layout :: head('관측 도구 연결')}"></head><body><header th:replace="~{layout :: header}"></header>
-<main class="catalog-shell page-content app-content section-stack"><div th:replace="~{layout :: notice}"></div>
-<h1>관측 도구 연결</h1><p class="task-selection-summary" th:text="${app.name()+' · '+app.environment()}"></p>
+<main class="catalog-shell page-content app-content ui-page"><div th:replace="~{layout :: notice}"></div>
+<th:block th:with="apmTitle=${@uiTerms.get('apm').displayName()}"><header th:replace="~{fragments/ui :: pageHeader(${apmTitle}, ${app.name()+' · '+app.environment()}, ~{})}"></header></th:block>
 <nav class="form-toolbar" aria-label="모니터링 화면"><a href="/agents/connections" data-form-navigation>앱 목록</a><a th:href="@{/agents/connections(selected=${selected})}" data-form-navigation>앱 상태</a><a th:if="${app.adapter()=='spring-actuator-v1'}" th:href="@{/agents/connections/diagnostics(selected=${selected})}" data-form-navigation>런타임 진단</a><a href="/monitoring/alarms" data-form-navigation>운영 경보</a></nav>
 <nav class="build-flow" aria-label="관측 연결 단계">
 <a class="build-flow-step" th:classappend="${step=='choose'?'is-current':''}" th:attr="aria-current=${step=='choose'?'step':null}" th:href="@{/agents/connections/observability(selected=${selected},provider=${provider.id()},step='choose')}" data-form-navigation>1. 도구 선택</a>
