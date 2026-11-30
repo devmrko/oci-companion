@@ -1,5 +1,14 @@
 /* Shared Thymeleaf UI contract. Page templates supply content, not alignment rules. */
 :root { --ui-gap:12px; --ui-section-gap:24px; --ui-control-height:40px; --ui-focus:#087d99; }
+.app-content > * { min-width:0; max-width:100%; }
+.app-content > .form-toolbar + .card,.app-content > .ui-actions + .card,.app-content > .ui-button + .card,.app-content > p:has(.ui-button) + .card { margin-top:20px; }
+.columns > * { min-width:0; }
+.task-selection-summary { position:static; }
+.build-field-grid { align-items:start; }
+.build-field-grid > .form-toolbar,.ui-form-grid > .form-toolbar { grid-column:1 / -1; align-self:start; }
+.build-field-grid + .form-toolbar { margin-top:16px; }
+.page-title + .form-toolbar { margin-top:16px; }
+.app-topbar:not(:has(.global-scope)) { grid-template-columns:auto minmax(0,1fr); grid-template-areas:'toggle identity'; min-height:60px; }
 .ui-page { display:flex; flex-direction:column; gap:var(--ui-section-gap); min-width:0; }
 .ui-page > * { margin-block:0; }
 .ui-page > .card { margin-block:0; }
@@ -76,6 +85,7 @@ textarea.ui-control { height:auto; min-height:6rem; resize:vertical; }
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,.ui-button:focus-visible,.ui-control:focus-visible { outline:3px solid var(--ui-focus); outline-offset:3px; }
 .term-label { min-width:0; overflow-wrap:anywhere; }
 @media(max-width:700px) {
+ .app-content h1 { font-size:28px; line-height:1.35; word-break:keep-all; overflow-wrap:anywhere; }
  .ui-form-grid--two-column { grid-template-columns:minmax(0,1fr); }
  .ui-page { gap:20px; }.ui-page-header > .ui-actions { flex-basis:100%; }
  .ui-item-row { grid-template-columns:minmax(0,1fr) auto; gap:8px; }.ui-item-row > :nth-child(3) { grid-column:1; }.ui-item-row > :last-child { grid-column:2; grid-row:1 / 3; }
