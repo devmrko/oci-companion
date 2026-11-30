@@ -27,5 +27,7 @@ jobs:
         run: node --test scripts/read-only-refresh.test.mjs scripts/value-format.test.mjs
       - name: Audit every table and value block
         run: python3 scripts/audit-ui-values.py
+      - name: Audit action group spacing
+        run: python3 scripts/audit-ui-actions.py
       - name: Verify without OCI credentials
         run: ./scripts/build.sh
