@@ -56,7 +56,7 @@ sidebar?.querySelectorAll('.nav-section').forEach(group=>{
 });
 if (toggle) renderNavigation();
 
-const topbar = document.querySelector('.app-topbar');
+const topbar = document.querySelector('.app-header');
 if (topbar) {
   new ResizeObserver(() => {
     document.documentElement.style.setProperty('--topbar-height', `${topbar.getBoundingClientRect().height}px`);
