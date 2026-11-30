@@ -5,6 +5,7 @@
 .ui-page-header,.ui-section-header { display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:16px; min-width:0; }
 .ui-heading-copy { flex:1 1 280px; min-width:0; overflow-wrap:anywhere; }
 .ui-page-header h1,.ui-section-header h2 { margin:0; }
+.ui-page-header h1 { word-break:keep-all; }
 .ui-heading-copy p { margin:8px 0 0; color:var(--muted); }
 .ui-actions { display:flex; align-items:center; flex-wrap:wrap; gap:8px; min-width:0; }
 .ui-actions > form { margin:0; }

@@ -37,7 +37,7 @@ public class UiTerms {
   new Term("deploy-pipeline","배포 파이프라인","Deployment Pipeline","배포 순서·대상·명세 설정","DevOps → 프로젝트 → Deployment Pipelines","oci devops deploy-pipeline list --compartment-id <구획 OCID> --all"),
   new Term("deployment","배포 실행","Deployment","선택한 파이프라인의 배포 실행과 결과","DevOps → 프로젝트 → Deployment Pipelines → Deployments","oci devops deployment list --compartment-id <구획 OCID> --all"),
   new Term("deployment-history","실행 이력","Deployment History","배포 실행별 상태·로그·결과","DevOps → Deployment Pipeline → Deployments","oci devops deployment list --compartment-id <구획 OCID> --all"),
-  new Term("alarm","운영 경보","Alarm","현재 구획의 OCI Monitoring 경보 평가 상태","Observability & Management → Monitoring → Alarm Definitions","oci monitoring alarm-status list --compartment-id <구획 OCID>"),
+  new Term("alarm","운영 경보","Alarm","현재 구획의 OCI Monitoring 경보 평가 상태","Observability & Management → Monitoring → Alarm Definitions","oci monitoring alarm-status list-alarms-status --compartment-id <구획 OCID>"),
   new Term("apm","관측 도구 연결","APM","분석 도구 연결·계측 설정. 실제 수집은 별도 확인","외부 APM 또는 OCI Application Performance Monitoring","oci apm-control-plane apm-domain list --compartment-id <구획 OCID>"),
   new Term("rollback","이전 배포 복구","Rollback","이전 성공 실행의 설정으로 다시 배포. 데이터 복구와는 다름","DevOps → Deployment → Manual Rollback","oci devops deployment create-single-stage-redeployment --help"),
   new Term("topic","알림 채널","OCI Notifications Topic","DevOps 이벤트 알림의 수신 주제","Developer Services → Notifications → Topics","oci ons topic list --compartment-id <구획 OCID> --all")
