@@ -56,6 +56,13 @@ class CommonOperationsUiWebTest {
    .andExpect(content().string(not(containsString("ui-item-row"))))
    .andExpect(content().string(not(containsString("id=\"app-registration\""))));
  }
+ @Test void loginCanLoadSharedStylesWhileOperationsRemainAuthenticated()throws Exception{
+  mvc.perform(get("/ui-components.css")).andExpect(status().isOk())
+   .andExpect(content().contentTypeCompatibleWith("text/css"))
+   .andExpect(content().string(containsString(".ui-page-header")));
+  mvc.perform(get("/deployments/runs")).andExpect(status().is3xxRedirection());
+  mvc.perform(get("/agents/connections")).andExpect(status().is3xxRedirection());
+ }
  @Test void registrationHasItsOwnViewAndUsesCurrentScope()throws Exception{
   mvc.perform(get("/agents/connections").param("view","register").with(authentication(operator)).session(session()))
    .andExpect(status().isOk()).andExpect(content().string(containsString("사용 가능한 인증 참조가 없습니다")))

@@ -19,7 +19,7 @@ public class SecurityConfig {
     @Bean SecurityFilterChain security(HttpSecurity http,SecurityContextRepository repository, @Value("${companion.extra-hosts:}") String extraHosts) throws Exception {
         var allowedHosts=new HashSet<>(Set.of("localhost","127.0.0.1","[::1]","::1"));
         for(String host:extraHosts.split(","))if(!host.isBlank())allowedHosts.add(host.strip().toLowerCase(Locale.ROOT));
-        http.authorizeHttpRequests(a -> a.requestMatchers("/login","/connect","/app.css","/error").permitAll().anyRequest().authenticated())
+        http.authorizeHttpRequests(a -> a.requestMatchers("/login","/connect","/app.css","/ui-components.css","/error").permitAll().anyRequest().authenticated())
             .securityContext(c -> c.securityContextRepository(repository))
             .exceptionHandling(e -> e.authenticationEntryPoint((req,res,ex) -> res.sendRedirect("/login")))
             .logout(l -> l.logoutUrl("/disconnect").logoutSuccessUrl("/login").invalidateHttpSession(true).deleteCookies("JSESSIONID"))
