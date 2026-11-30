@@ -31,6 +31,12 @@ test('truncated, invalid, oversized and deeply nested JSON remain unchanged',()=
  const raw='snapshot: {"message":"truncated';const r=formatValue(raw,'log');assert.equal(r.text,raw);assert.equal(r.invalid,1);
  for(const raw of ['[ '.repeat(MAX_JSON_DEPTH+1)+'0'+']'.repeat(MAX_JSON_DEPTH+1),'["'+'x'.repeat(MAX_JSON_LENGTH)+'"]'])assert.equal(prettyJson(raw).state,'limit');
 });
+test('multiline JSON inside Java dumps formats while class braces remain plain',()=>{
+ const raw='class V1Deployment {\n  metadata: class V1ObjectMeta {\n    annotations: {last-applied={\n "apiVersion":"v1",\n "id":900719925474099312345\n}}\n  }\n}';
+ const r=formatValue(raw,'log');assert.equal(r.formatted,1);assert.equal(r.invalid,0);assert.match(r.text,/last-applied=\{\n  "apiVersion": "v1",\n  "id": 900719925474099312345\n\}/);
+ assert.equal(formatValue('class V1Deployment {\n metadata: class V1ObjectMeta {\n  name: api\n }\n}','log').state,'plain');
+ const many='{} '.repeat(1025);assert.equal(formatValue(many,'log').state,'limit');assert.equal(formatValue(many,'log').text,many);
+});
 test('commands, YAML and input text are not treated as embedded JSON in auto/plain mode',()=>{
  const raw='curl --data \'{"x":1}\' https://example.invalid';assert.equal(formatValue(raw).text,raw);assert.equal(formatValue(raw).state,'plain');
  assert.equal(formatValue('{"x":1}','plain').text,'{"x":1}');assert.equal(formatValue('apiVersion: apps/v1').state,'plain');

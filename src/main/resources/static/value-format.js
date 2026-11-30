@@ -58,19 +58,19 @@ export function formatValue(raw, mode='auto') {
     if(mode!=='log')return {...whole,text:raw,formatted:0,invalid:whole.state==='invalid'?1:0};
   } else if(mode!=='log')return {state:'plain',text:raw,formatted:0,invalid:0};
   let formatted=0,invalid=0,limited=false;
-  const text=raw.split('\n').map(line=>{
-    let cursor=0,attempts=0; const output=[];
-    while(attempts++<16) {
-      const start=candidateStart(line,cursor);if(start<0)break;
-      const end=candidateEnd(line,start);
+  let cursor=0,attempts=0; const output=[];
+  while(attempts++<1024) {
+      const start=candidateStart(raw,cursor);if(start<0)break;
+      const end=candidateEnd(raw,start);
       if(end<0){invalid++;break;}
-      const pretty=prettyJson(line.slice(start,end));
-      if(pretty.state==='json'){output.push(line.slice(cursor,start),pretty.text);cursor=end;formatted++;}
-      else {invalid++;limited ||= pretty.state==='limit';break;}
-    }
-    output.push(line.slice(cursor));return output.join('');
-  }).join('\n');
-  return {state:limited?'limit':formatted?'json':invalid?'invalid':'plain',text,formatted,invalid};
+      const pretty=prettyJson(raw.slice(start,end));
+      output.push(raw.slice(cursor,start),pretty.text);cursor=end;
+      if(pretty.state==='json')formatted++;
+      else {invalid++;limited ||= pretty.state==='limit';}
+  }
+  output.push(raw.slice(cursor));
+  if(limited || attempts>1024&&candidateStart(raw,cursor)>=0)return {state:'limit',text:raw,formatted:0,invalid};
+  return {state:formatted?'json':invalid?'invalid':'plain',text:output.join(''),formatted,invalid};
 }
 
 export function displayTimestamp(raw) {
