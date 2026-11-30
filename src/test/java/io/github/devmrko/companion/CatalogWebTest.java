@@ -486,7 +486,15 @@ class CatalogWebTest {
             .thenReturn(java.util.List.of(new io.github.devmrko.companion.port.BuildHistory.Run("r1","run-one","SUCCEEDED","2026-10-26T00:00:00Z")));
         org.mockito.Mockito.when(builds.detail(org.mockito.ArgumentMatchers.any(),org.mockito.ArgumentMatchers.eq("us-ashburn-1"),org.mockito.ArgumentMatchers.eq("demo-development"),org.mockito.ArgumentMatchers.eq("p1"),org.mockito.ArgumentMatchers.eq("r1")))
             .thenReturn(new io.github.devmrko.companion.port.BuildHistory.Detail("r1","run-one","SUCCEEDED","",java.util.List.of(new io.github.devmrko.companion.port.BuildHistory.Step("SAVE_OUTPUT_ARTIFACTS","SUCCEEDED"))));
-        mvc.perform(get("/builds").session(session).param("tab","history")).andExpect(status().isOk()).andExpect(content().string(containsString("SAVE_OUTPUT_ARTIFACTS")));
+        mvc.perform(get("/builds").session(session).param("tab","history")).andExpect(status().isOk()).andExpect(content().string(containsString("SAVE_OUTPUT_ARTIFACTS")))
+            .andExpect(content().string(containsString("빌드 실행 이력")))
+            .andExpect(content().string(not(containsString("aria-label=\"빌드 작업 흐름\""))))
+            .andExpect(content().string(not(containsString("aria-label=\"선택한 빌드 작업\""))));
+        org.mockito.Mockito.when(builds.detail(org.mockito.ArgumentMatchers.any(),org.mockito.ArgumentMatchers.eq("us-ashburn-1"),org.mockito.ArgumentMatchers.eq("demo-development"),org.mockito.ArgumentMatchers.eq("p1"),org.mockito.ArgumentMatchers.eq("r1")))
+            .thenReturn(new io.github.devmrko.companion.port.BuildHistory.Detail("r1","run-one","FAILED","Unit tests failed",java.util.List.of()));
+        mvc.perform(get("/builds").session(session).param("tab","history")).andExpect(status().isOk())
+            .andExpect(content().string(containsString("Unit tests failed")))
+            .andExpect(content().string(not(containsString("RelatedResourceNotAuthorizedOrNotFound 오류이면"))));
         mvc.perform(get("/builds").session(session).param("pipeline","p1").param("run","foreign-run")).andExpect(status().isOk()).andExpect(content().string(containsString("현재 연결에서 찾을 수 없는 항목")));
         org.mockito.Mockito.verify(builds,org.mockito.Mockito.never()).detail(org.mockito.ArgumentMatchers.any(),org.mockito.ArgumentMatchers.anyString(),org.mockito.ArgumentMatchers.anyString(),org.mockito.ArgumentMatchers.anyString(),org.mockito.ArgumentMatchers.eq("foreign-run"));
     }

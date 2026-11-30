@@ -7,6 +7,17 @@ import java.nio.file.*;
 import static org.assertj.core.api.Assertions.*;
 class NativeObservabilitySetupTest {
  @TempDir Path root;
+ @Test void signalGuidanceSeparatesUnsupportedExportsFromUnverifiedCollection(){
+  var setup=new NativeObservabilitySetup(null);
+  var python=new Settings("pinpoint","https://apm.example.com","https://collector.example.com:9997","api","python");
+  assertThat(setup.signals(python)).filteredOn(s->s.name().equals("로그")||s.name().equals("요청량·오류율·p95/p99"))
+   .allSatisfy(s->assertThat(s.readiness()).isEqualTo("현재 OTLP 경로 미지원"));
+  assertThat(setup.signals(python)).filteredOn(s->s.name().equals("요청 추적"))
+   .allSatisfy(s->assertThat(s.readiness()).contains("수집 미확인"));
+  var nativeAgent=new Settings("pinpoint",python.dashboard(),"grpc://collector.example.com","api","java-pinpoint","api-1");
+  assertThat(setup.signals(nativeAgent)).filteredOn(s->s.name().equals("런타임 진단"))
+   .allSatisfy(s->assertThat(s.evidence()).contains("실시간 모듈","수집 성공을 보장하지 않습니다"));
+ }
  @Test void rejectsActiveLinksAndEmbeddedCredentials(){
   for(String url:new String[]{"javascript:alert(1)","https://user:token@host","https://host?token=secret","https://host/#secret","file:///tmp/x"})
    assertThatThrownBy(()->NativeObservabilitySetup.validate(new Settings("grafana",url,"https://collector:4318","api","java"))).isInstanceOf(IllegalArgumentException.class);

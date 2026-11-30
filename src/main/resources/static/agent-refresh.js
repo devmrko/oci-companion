@@ -1,1 +1,4 @@
-setInterval(function () { if (!document.hidden) window.location.reload(); }, 30000);
+import {installReadOnlyRefresh} from './read-only-refresh.js';
+
+const status = document.querySelector('[data-refresh-status]');
+installReadOnlyRefresh({report(message) { if (status) status.textContent = message; }});

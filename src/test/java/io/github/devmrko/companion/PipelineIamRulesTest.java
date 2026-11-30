@@ -22,4 +22,16 @@ class PipelineIamRulesTest {
         String result=PipelineIamRules.safe("{\"password\": \"private-value\",\"base64EncodedContent\": \"encoded-private-value\",\"id\":\"ocid1.pipeline.oc1.test\"}");
         assertFalse(result.contains("private-value"));assertFalse(result.contains("ocid1."));assertTrue(result.contains("[OMITTED]"));assertTrue(result.contains("[REDACTED]"));
     }
+    @Test void maskingEscapedStringsAndAssignmentsDoesNotCorruptJson(){
+        var json=tools.jackson.databind.json.JsonMapper.builder().build();
+        String raw=json.writeValueAsString(Map.of("password","first\"private-tail", "base64EncodedContent","encoded\\\"private-tail","message","token=private-tail", "visible","한글 {brace}"));
+        String safe=PipelineIamRules.safe(raw);
+        assertFalse(safe.contains("private-tail"));assertFalse(safe.contains("first"));
+        var parsed=json.readTree(safe);assertEquals("한글 {brace}",parsed.path("visible").asText());assertEquals("[REDACTED]",parsed.path("message").asText());
+    }
+    @Test void longQuotedMessagesDoNotExhaustTheRegexStack(){
+        String input="{\"message\":\""+"x".repeat(100_000)+"\",\"token\":\"hidden\"}";
+        String result=assertDoesNotThrow(()->PipelineIamRules.safe(input));assertFalse(result.contains("hidden"));
+        assertEquals(100_000,tools.jackson.databind.json.JsonMapper.builder().build().readTree(result).path("message").asText().length());
+    }
 }

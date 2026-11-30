@@ -1,6 +1,7 @@
 package io.github.devmrko.companion.service;
 import io.github.devmrko.companion.error.*;
 public enum Errors implements ErrorDescriptor {
+    MONITORING_READ(ErrorCategory.UNAVAILABLE, "OCI 경보를 조회하지 못했습니다. 연결·선택 범위·Monitoring 읽기 권한을 확인하세요."),
     PIPELINE_IAM(ErrorCategory.CONFLICT, "파이프라인 IAM 점검 화면에서 부족한 권한 또는 조회 오류를 확인하세요."),
     WORKLOAD_ACCESS_INPUT(ErrorCategory.VALIDATION, "Enhanced 클러스터와 현재 Namespace의 ServiceAccount·구획의 버킷을 선택하세요."),
     DEPLOYMENT_RUNTIME(ErrorCategory.CONFLICT, "앱 설정·Ingress 참조를 확인하지 못했습니다. 리소스·권한을 확인하고 명세를 다시 조회하세요."),

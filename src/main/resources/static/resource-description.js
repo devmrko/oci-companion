@@ -4,7 +4,7 @@ document.querySelectorAll('select[data-resource-description]').forEach((select, 
   description.id = `resource-description-${index}`;
   description.setAttribute('aria-live', 'polite');
   select.setAttribute('aria-describedby', [select.getAttribute('aria-describedby'), description.id].filter(Boolean).join(' '));
-  const toolbar = select.closest('.scope-bar, .form-toolbar');
+  const toolbar = select.closest('.scope-bar, .form-toolbar, .ui-filter');
   if (toolbar) {
     description.classList.add('resource-description--row');
     toolbar.append(description);

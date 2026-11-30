@@ -39,6 +39,7 @@ function navigationKey(){
  if(route.startsWith('/deployments'))return 'deployments';
  if(route.startsWith('/environments'))return 'environments';
  if(route.startsWith('/agents'))return 'monitoring';
+ if(route.startsWith('/monitoring/alarms'))return 'alarms';
  if(route.startsWith('/backups'))return 'backups';
  if(route.startsWith('/guides'))return 'guides';
  if(route.startsWith('/settings/profiles'))return 'profiles';
@@ -62,12 +63,18 @@ if (topbar) {
 }
 
 const globalScope = document.querySelector('.global-scope');
-const sourceForms = [...document.querySelectorAll('form[action="/sources"]')];
+const guardedForms = [...document.querySelectorAll('form[action="/sources"], form[data-dirty-guard]')];
 const modifiedForms = new Set();
-for (const form of sourceForms) {
+for (const form of guardedForms) {
   form.addEventListener('input', () => modifiedForms.add(form));
   form.addEventListener('change', () => modifiedForms.add(form));
 }
 globalScope?.addEventListener('submit', event => {
-  if (modifiedForms.size && !window.confirm('작성 중인 소스 입력이 있습니다. 범위를 변경할까요?')) event.preventDefault();
+  if (modifiedForms.size && !window.confirm('저장하지 않은 입력이 있습니다. 범위를 변경할까요?')) event.preventDefault();
 });
+
+for (const link of document.querySelectorAll('[data-form-navigation]')) {
+  link.addEventListener('click', event => {
+    if (modifiedForms.size && !window.confirm('저장하지 않은 입력이 있습니다. 화면을 이동할까요?')) event.preventDefault();
+  });
+}
