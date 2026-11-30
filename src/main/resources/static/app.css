@@ -661,7 +661,7 @@ body:has(.app-chrome) {
   gap: 8px;
   margin: 0 -10px 18px;
   padding: 0 12px;
-  height: var(--chrome-height);
+  height: var(--topbar-height, var(--chrome-height));
   border-bottom: 3px solid #9c8b77;
   background: #302d2a;
   color: #faf9f7;
@@ -729,7 +729,7 @@ body:has(.app-chrome) {
   grid-template-columns: auto minmax(0,1fr) auto;
   grid-template-areas: 'toggle scope identity';
   align-items: center;
-  height: var(--chrome-height);
+  height: auto;
   min-height: var(--chrome-height);
   margin-left: var(--sidebar-width);
   padding: 10px 20px;
@@ -749,14 +749,18 @@ body:has(.app-chrome) {
 .global-scope {
   grid-area: scope;
   display: grid;
-  grid-template-columns: minmax(0,1fr) minmax(0,1fr) auto;
+  grid-template-columns: minmax(170px,1fr) minmax(230px,1.2fr) auto;
   align-items: end;
   gap: 10px;
   min-width: 0;
   width: 100%;
-  max-width: 620px;
+  max-width: 760px;
   margin: 0;
 }
+.global-scope > .ui-button { align-self:end; }
+.global-scope .form-field--inline { display:flex; flex-direction:column; align-items:stretch; gap:4px; white-space:normal; }
+.global-scope .form-field--inline > span { min-height:20px; display:flex; align-items:center; gap:6px; }
+.global-scope .term-label { max-width:none; overflow-wrap:normal; word-break:keep-all; }
 .connection-summary {
   grid-area: identity;
   display: flex;
@@ -805,6 +809,7 @@ a:focus-visible, .ui-button:focus-visible {
   outline-offset: 3px;
 }
 @media (max-width: 1100px) {
+  .global-scope { grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto; max-width:none; }
   body:has(.app-chrome) {
     --chrome-height: 104px;
   }

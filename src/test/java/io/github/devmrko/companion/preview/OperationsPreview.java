@@ -66,7 +66,11 @@ public class OperationsPreview {
         @Bean @Primary BuildHistory previewBuilds() {
             var builds = mock(BuildHistory.class);
             when(builds.pipelines(any(), anyString(), anyString())).thenReturn(List.of(new BuildHistory.Pipeline("preview-pipeline", "주문 API", "ACTIVE")));
-            when(builds.runs(any(), anyString(), anyString(), anyString())).thenReturn(List.of());
+            when(builds.runs(any(), anyString(), anyString(), anyString())).thenReturn(List.of(
+                new BuildHistory.Run("preview-build","orders-arm64-3","FAILED","2026-11-30T05:00:00.123456789Z"),
+                new BuildHistory.Run("preview-build-2","orders-arm64-2","SUCCEEDED","2026-11-29T05:00:00Z"),
+                new BuildHistory.Run("preview-build-1","orders-arm64-1","FAILED","2026-11-28T05:00:00Z")));
+            when(builds.detail(any(),anyString(),anyString(),anyString(),anyString())).thenReturn(new BuildHistory.Detail("preview-build","orders-arm64-3","FAILED","샘플 · 테스트 명령 종료 코드 1",List.of(new BuildHistory.Step("Build and test","FAILED","BUILD"))));
             when(builds.executionContext(any(), anyString(), anyString(), anyString(), anyString())).thenReturn(Map.of());
             return builds;
         }
