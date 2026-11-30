@@ -54,6 +54,7 @@
 .table-scroll { max-width:100%; min-width:0; overscroll-behavior-x:contain; }
 .ui-table--evidence { min-width:1000px; }.ui-table--evidence th:last-child { width:90px; }
 .ui-table--logs { min-width:820px; }.ui-table--logs th:first-child { width:185px; }.ui-table--logs th:nth-child(2) { width:160px; }
+.ui-table--checks { min-width:760px; }.ui-table--checks th:first-child { width:20%; }.ui-table--checks th:nth-child(2),.ui-table--checks th:nth-child(3) { width:16%; }
 .ui-identifier { display:block; font:12px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace; white-space:pre-wrap; overflow-wrap:anywhere; word-break:break-all; user-select:text; }
 .ui-value-tools,.ui-value-toolbar { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-block:6px; min-width:0; }
 .ui-value-toolbar > span:first-child { flex:1 1 180px; }

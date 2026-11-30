@@ -37,6 +37,7 @@ function navigationKey(){
  if(route.startsWith('/builds'))return 'tasks';
  if(route.startsWith('/deployments/runs')||route.startsWith('/deployments/rollback')||route.startsWith('/deployments/observe'))return 'deploy-history';
  if(route.startsWith('/deployments'))return 'deployments';
+ if(route.startsWith('/services'))return 'operating-services';
  if(route.startsWith('/environments'))return 'environments';
  if(route.startsWith('/agents'))return 'monitoring';
  if(route.startsWith('/monitoring/alarms'))return 'alarms';

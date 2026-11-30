@@ -37,6 +37,12 @@ class OperatingServicesTest {
   var ordered=inOrder(setup,operations);ordered.verify(setup).update(any(),any(),any(),eq("pipeline"),eq("fp"),eq(deploy.preview()));ordered.verify(operations).prepare(any(),any());ordered.verify(operations).execute(any(),eq("prepared"));
   assertThrows(RuntimeException.class,()->service.deploy(context,deploy));verify(setup,times(1)).update(any(),any(),any(),any(),any(),any());verifyNoInteractions(access);
  }
+ @Test void releaseBuildRequiresExactCommitInRegisteredSource(){
+  when(versions.hasCommit(any(),any(),any(),any(),eq(commit))).thenReturn(false);
+  assertThrows(RuntimeException.class,()->service.prepareReleaseBuild(context,"app","v1.0.0",commit));
+  when(versions.hasCommit(any(),any(),any(),any(),eq(commit))).thenReturn(true);
+  assertEquals(commit,service.prepareReleaseBuild(context,"app","v1.0.0",commit).commit());verify(builds,never()).start(any(),any(),any(),any(),any(),any());
+ }
  @Test void ownerScopeAndChangedRegistrationInvalidatePlans(){
   var plan=service.prepareBuild(context,"app",commit);service.register(context,registration);assertThrows(RuntimeException.class,()->service.build(context,plan));
   var other=new DeploymentOperations.Context(new Connection("profile","tenant","other","r","label",false),"r","comp","session");assertTrue(service.list(other).isEmpty());verify(builds,never()).start(any(),any(),any(),any(),any(),any());
