@@ -19,12 +19,12 @@ class ObservabilityPagesTest {
   var app=mock(AgentConnectionRegistry.Registration.class);when(app.id()).thenReturn("app");when(registry.get(c,"r","comp","app")).thenReturn(app);
   var saved=new ObservabilitySetup.Settings("signoz","https://signoz.example","https://collector.example","api","java");when(setup.get(c,"r","comp","app")).thenReturn(saved);
   when(setup.providers()).thenReturn(List.of(new ObservabilitySetup.Provider("pinpoint","Pinpoint","https://example.com","https://example.com","")));
-  var model=new ExtendedModelMap();pages.page(auth,request,model,"app","pinpoint");
+  var model=new ExtendedModelMap();pages.page(auth,request,model,"app","pinpoint","configure");
   assertThat(model.get("saved")).isNull();assertThat(model.get("instrumentation")).isNull();assertThat(model.get("configuredProvider")).isEqualTo("signoz");verify(setup,never()).instrumentation(any());
   var draft=new ObservabilitySetup.Settings("pinpoint","https://pinpoint.example","grpc://collector.example","api","java-pinpoint","bad name");
   doThrow(new IllegalArgumentException("invalid agent name")).when(setup).save(c,"r","comp","app",draft);
   var flash=new RedirectAttributesModelMap();String redirect=pages.save(auth,session,flash,"app","r","comp",draft.provider(),draft.dashboard(),draft.endpoint(),draft.service(),draft.runtime(),draft.agentId());
-  assertThat(redirect).endsWith("&provider=pinpoint");assertThat(flash.getFlashAttributes().get("form")).isEqualTo(draft);
-  model=new ExtendedModelMap();model.addAllAttributes(flash.getFlashAttributes());pages.page(auth,request,model,"app","pinpoint");assertThat(model.get("form")).isEqualTo(draft);
+  assertThat(redirect).endsWith("&provider=pinpoint&step=configure");assertThat(flash.getFlashAttributes().get("form")).isEqualTo(draft);
+  model=new ExtendedModelMap();model.addAllAttributes(flash.getFlashAttributes());pages.page(auth,request,model,"app","pinpoint","configure");assertThat(model.get("form")).isEqualTo(draft);
  }
 }

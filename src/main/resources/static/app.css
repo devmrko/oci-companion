@@ -1061,3 +1061,18 @@ a:focus-visible, .ui-button:focus-visible {
 
 /* Bounded runtime diagnostic output; shared by diagnostic viewers. */
 .diagnostic-output { max-height: 60vh; overflow: auto; white-space: pre; }
+
+/* Native monitoring: page-scoped observations, list to rule details. */
+.alarm-heading { display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; flex-wrap:wrap; }
+.alarm-heading h1 { margin-top:0; }
+.alarm-summary { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
+.alarm-summary .card { display:flex; flex-direction:column; gap:.5rem; margin:0; }
+.alarm-summary strong { font-size:1.5rem; }
+.alarm-state { display:inline-block; padding:.2rem .55rem; border-radius:4px; background:#edf0f3; color:#465563; font-size:.85rem; font-weight:600; white-space:nowrap; }
+.alarm-state[data-state="FIRING"] { background:#fbe4e4; color:#8b2424; }
+.alarm-state[data-state="OK"] { background:#e1f1e8; color:#185b35; }
+.alarm-table { min-width:680px; }
+.alarm-table td:first-child { min-width:180px; max-width:320px; overflow-wrap:anywhere; }
+.alarm-facts { display:grid; grid-template-columns:minmax(130px,1fr) minmax(0,3fr); gap:.65rem 1rem; }
+.alarm-facts dt { color:#4e5d69; }.alarm-facts dd { margin:0; overflow-wrap:anywhere; }
+@media(max-width:600px) { .alarm-summary { grid-template-columns:1fr; gap:.5rem; }.alarm-summary .card { flex-direction:row; align-items:center; justify-content:space-between; }.alarm-facts { grid-template-columns:1fr; gap:.3rem; }.alarm-facts dd { margin-bottom:.6rem; } }

@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('운영 경보')}"></head><body>
+<header th:replace="~{layout :: header}"></header>
+<main class="catalog-shell page-content app-content section-stack">
+<div th:replace="~{layout :: notice}"></div>
+<div class="alarm-heading"><div><h1>운영 경보</h1><p>현재 리전·구획의 OCI Monitoring 평가 상태입니다. 앱별 전체 정상 여부와는 구분합니다.</p></div><a class="ui-button" th:href="@{/monitoring/alarms(state=${filter},refresh=${refresh})}">새로 조회</a></div>
+<nav class="form-toolbar" aria-label="모니터링 화면"><a href="/agents/connections">앱 상태·APM</a><a href="/builds?tab=topics">알림 주제</a></nav>
+<form method="get" action="/monitoring/alarms" class="card form-toolbar"><label class="form-field">경보 평가 상태<select class="ui-control" name="state"><option value="ALL" th:selected="${filter=='ALL'}">전체 상태</option><option value="FIRING" th:selected="${filter=='FIRING'}">발생 · FIRING</option><option value="OK" th:selected="${filter=='OK'}">조건 미충족 · OK</option></select></label><label class="form-field"><span><input type="checkbox" name="refresh" value="true" th:checked="${refresh}"> 이 화면에서 30초마다 조회</span></label><button class="ui-button">조회</button></form>
+<section class="card section-stack" th:if="${alarmError != null}" role="alert"><h2>조회 실패 · 상태 미확인</h2><p th:text="${alarmError}"></p><p>조회 실패를 경보 0건이나 정상으로 판정하지 않습니다.</p><a href="https://docs.oracle.com/en-us/iaas/Content/Monitoring/Tasks/list-alarm-status.htm" target="_blank" rel="noopener noreferrer">OCI 경보 조회·권한 안내</a></section>
+<th:block th:if="${snapshot != null}">
+<section class="alarm-summary" aria-label="현재 페이지 요약"><div class="card"><span>현재 페이지</span><strong th:text="${snapshot.alarms().size()+'건'}"></strong></div><div class="card"><span>발생 · FIRING</span><strong th:text="${snapshot.firing()+'건'}"></strong></div><div class="card"><span>알림 억제 중</span><strong th:text="${snapshot.suppressed()+'건'}"></strong></div></section>
+<p class="small muted">조회 시각(UTC) <time th:datetime="${snapshot.observedAt()}" th:text="${snapshot.observedAt()}"></time> · 최대 50건/페이지. 아래 건수는 현재 페이지에 한합니다.</p>
+<section class="card section-stack" th:if="${snapshot.alarms().isEmpty()}"><h2>표시할 경보 평가가 없습니다</h2><p>경보 미설정·비활성·선택한 필터를 확인하세요. 수집과 알림 전달이 정상이라는 뜻은 아닙니다.</p><a class="ui-button" href="/monitoring/alarms">필터 초기화</a></section>
+<div class="card table-scroll" th:if="${!snapshot.alarms().isEmpty()}"><table class="data-table alarm-table"><caption class="visually-hidden">현재 구획의 경보 평가 상태</caption><thead><tr><th scope="col">경보</th><th scope="col">평가 상태</th><th scope="col">심각도</th><th scope="col">알림 억제</th><th scope="col">OCI 발생 시각(UTC)</th></tr></thead><tbody>
+<tr th:each="alarm:${snapshot.alarms()}"><td><a th:href="@{/monitoring/alarms/{id}(id=${alarm.id()})}" th:text="${alarm.name()}"></a></td><td><span th:replace="~{monitoring-fragments :: state(${alarm})}"></span></td><td th:text="${alarm.severity()}"></td><td th:text="${alarm.suppression().state()=='ACTIVE'?'억제 중':alarm.suppression().state()=='SCHEDULED'?'억제 예정':alarm.suppression().state()=='ENDED'?'억제 종료':alarm.suppression().state()=='NONE'?'없음':'미확인'}"></td><td th:text="${alarm.triggeredAt()!=null?alarm.triggeredAt():'미제공'}"></td></tr>
+</tbody></table></div>
+<nav class="form-toolbar" aria-label="경보 페이지"><a class="ui-button" th:href="@{/monitoring/alarms(state=${filter},refresh=${refresh})}">처음 목록</a><a class="ui-button" th:if="${!snapshot.nextPage().isEmpty()}" th:href="@{/monitoring/alarms(state=${filter},page=${snapshot.nextPage()},refresh=${refresh})}">다음 페이지</a></nav>
+</th:block>
+<details class="card"><summary>상태와 알림을 해석하는 방법</summary><p>FIRING은 설정한 조건을 충족한 상태입니다. OK는 해당 조건이 충족되지 않은 상태이며 서비스 전체의 정상 보장은 아닙니다. 억제 중에도 장애는 계속될 수 있습니다. 규칙·전달 대상·억제 시간은 경보를 선택해 확인하세요.</p><p>Companion은 조회만 수행합니다. 규칙·억제·알림 수신처 변경은 OCI 원본 화면에서 처리하며 실제 알림 수신 여부는 별도로 확인합니다.</p></details>
+<p th:if="${refresh}" class="small muted" role="status" data-refresh-status></p><script th:if="${refresh}" type="module" src="/agent-refresh.js"></script>
+</main><footer th:replace="~{layout :: footer}"></footer>
+
+</body></html>
