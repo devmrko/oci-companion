@@ -2,9 +2,9 @@
 <html lang="ko" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{layout :: head('환경 프로파일')}"></head>
 <body><header th:replace="~{layout :: header}"></header>
-<main class="catalog-shell page-content app-content">
+<main class="catalog-shell page-content app-content ui-page ui-workspace">
 <div th:replace="~{layout :: notice}"></div>
-<h1>환경 프로파일</h1>
+<header th:replace="~{fragments/ui :: heading('환경 프로파일')}"></header>
 <p>개발·시험·운영 설정을 각각 저장하고 다른 Companion으로 옮깁니다. 필요한 값을 채운 뒤 JSON으로 내보낼 수 있습니다.</p>
 <p class="banner">현재는 설정 작성·검증 단계입니다. 저장·가져오기만으로 인증, 배포 또는 OCI 권한이 적용되지는 않습니다.</p>
 <section class="card"><h2>저장된 프로파일</h2>

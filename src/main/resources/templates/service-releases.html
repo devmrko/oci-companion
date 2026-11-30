@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="ko" xmlns:th="http://www.thymeleaf.org"><head th:replace="~{layout :: head('서비스 릴리스 자동 배포')}"></head><body>
 <header th:replace="~{layout :: header}"></header>
-<main class="catalog-shell page-content app-content ui-page">
+<main class="catalog-shell page-content app-content ui-page ui-workspace">
 <nav class="ui-actions" aria-label="현재 위치"><a href="/services">운영 서비스</a><span>/</span><a th:href="@{/services(selected=${selectedService.registration().name()})}" th:text="${selectedService.registration().name()}"></a><span>/</span><span>릴리스 자동 배포</span></nav>
 <header th:replace="~{fragments/ui :: pageHeader('Release(릴리스) 자동 배포', ${selectedService.deployment().namespace() + '/' + selectedService.deployment().app()}, ~{::#release-actions})}"><div id="release-actions" class="ui-actions"><a class="ui-button" th:href="@{/services/releases(selected=${selectedService.registration().name()})}">상태 새로고침</a></div></header>
 <div th:replace="~{layout :: notice}"></div>

@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="ko" xmlns:th="http://www.thymeleaf.org"><head th:replace="~{layout :: head('배포 실행')}"></head><body><header th:replace="~{layout :: header}"></header>
-<main class="catalog-shell page-content app-content ui-page"><div th:replace="~{layout :: notice}"></div>
+<main class="catalog-shell page-content app-content ui-page ui-workspace"><div th:replace="~{layout :: notice}"></div>
 <nav th:if="${run != null}" class="ui-actions" aria-label="현재 위치"><a th:href="@{/deployments/runs(pipeline=${pipelineId},sourcePipeline=${sourcePipeline},sourceRun=${sourceRun})}">배포 실행·이력</a><span aria-hidden="true">/</span><span>실행 상세</span></nav>
 <th:block th:with="deploymentTitle=${@uiTerms.get('deployment').displayName() + (run != null ? ' 상세' : '·이력')}"><header th:replace="~{fragments/ui :: pageHeader(${deploymentTitle}, ${run != null ? run.name() : '파이프라인을 선택하고 배포 대상과 준비 상태를 확인하세요.'}, ~{::#deployment-actions})}"><div id="deployment-actions" class="ui-actions">
 <a th:replace="~{fragments/ui :: link('배포 환경 보기', '/deployments', false)}"></a>

@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="ko" xmlns:th="http://www.thymeleaf.org"><head th:replace="~{layout :: head('요청 결과 확인')}"></head><body>
-<header th:replace="~{layout :: header}"></header><main class="catalog-shell page-content app-content section-stack"><h1>요청 결과 확인</h1>
+<header th:replace="~{layout :: header}"></header><main class="catalog-shell page-content app-content section-stack ui-page ui-workspace"><header th:replace="~{fragments/ui :: heading('요청 결과 확인')}"></header>
 <section class="card section-stack"><p class="notice" role="alert" th:text="${operationError}"></p><p class="small muted">오류 코드: <code th:text="${operationCode}"></code></p>
 <p th:if="${readRequest}">리전·구획과 리소스 존재 여부를 먼저 확인하세요. 조회 실패만으로 권한 부족이라고 단정할 수는 없습니다.</p>
 <p th:unless="${readRequest}">자동으로 다시 실행하지 않습니다. 생성·실행 요청이었다면 이력과 OCI 상태를 먼저 확인하세요.</p>

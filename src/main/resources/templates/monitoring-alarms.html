@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="ko" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{layout :: head('운영 경보')}"></head><body>
 <header th:replace="~{layout :: header}"></header>
-<main class="catalog-shell page-content app-content ui-page">
+<main class="catalog-shell page-content app-content ui-page ui-workspace">
 <div th:replace="~{layout :: notice}"></div>
 <th:block th:with="alarmTitle=${@uiTerms.get('alarm').displayName()}"><header th:replace="~{fragments/ui :: pageHeader(${alarmTitle}, '현재 리전·구획의 OCI Monitoring 평가 상태입니다. 앱 전체 상태와는 구분합니다.', ~{::#alarm-actions})}"><div id="alarm-actions" class="ui-actions"><a class="ui-button" th:href="@{/monitoring/alarms(state=${filter},refresh=${refresh})}">새로 조회</a></div></header></th:block>
 <nav class="form-toolbar" aria-label="모니터링 화면"><a href="/agents/connections">앱 상태·APM</a><a href="/builds?tab=topics">알림 주제</a></nav>
