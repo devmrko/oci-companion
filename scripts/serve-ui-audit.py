@@ -37,7 +37,7 @@ class Handler(BaseHTTPRequestHandler):
                 sections = [m for m in re.finditer(r"<(?:section|form|h2)\b", body) if start < m.start() < end]
                 if sections:
                     offset = sections[len(sections) // 2].start()
-                    body = body[:offset] + '<span id="audit-middle" style="display:block;height:1px"></span>' + body[offset:]
+                    body = body[:offset] + '<span id="audit-middle" style="position:absolute;width:0;height:0;pointer-events:none"></span>' + body[offset:]
                 body = body.replace("</body>", '<div id="audit-end"></div></body>')
                 return self.send(body)
             except (ValueError, IndexError):

@@ -14,6 +14,18 @@
 .ui-page > .card { margin-block:0; }
 .ui-page > div:empty { display:none; }
 .ui-page > div > .banner { margin-block:0; }
+.ui-workspace { font-size:14px; }
+.ui-workspace .ui-page-header h1 { font-size:24px; line-height:1.4; }
+.ui-workspace h2 { font-size:18px; margin:0; }
+.ui-workspace h3 { font-size:15px; margin:0; }
+.ui-workspace > .card { padding:20px; }
+.ui-tabs { display:flex; gap:4px; overflow-x:auto; border-bottom:1px solid var(--line); min-width:0; }
+.ui-tab { display:inline-flex; align-items:center; padding:10px 16px; white-space:nowrap; border-bottom:3px solid transparent; color:var(--muted); }
+.ui-tab.is-active { color:var(--accent); border-bottom-color:var(--accent); font-weight:650; }
+.ui-tab:hover { background:var(--soft); text-decoration:none; }
+.ui-button--danger { color:#8b2424; border-color:#d9aaa5; background:#fff4f2; }
+.ui-button--danger:hover { background:#fbe4e4; }
+.ui-empty > p { margin:0; color:var(--muted); }
 .ui-page-header,.ui-section-header { display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:16px; min-width:0; }
 .ui-heading-copy { flex:1 1 280px; min-width:0; overflow-wrap:anywhere; }
 .ui-page-header h1,.ui-section-header h2 { margin:0; }
@@ -54,6 +66,7 @@
 .ui-empty { padding:24px; border:1px dashed var(--line); border-radius:4px; background:var(--surface); }
 .ui-facts { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr)); gap:16px; margin:0; }
 .ui-facts > div { min-width:0; }.ui-facts dt { font-size:12px; color:var(--muted); }.ui-facts dd { margin:6px 0 0; overflow-wrap:anywhere; }
+.ui-facts--compact { grid-template-columns:repeat(4,minmax(0,1fr)); }
 .ui-muted-panel { padding:16px; border:1px solid var(--line); border-radius:4px; background:#f6f8f9; }
 .ui-muted-panel > :first-child { margin-top:0; }.ui-muted-panel > :last-child { margin-bottom:0; }
 .ui-compact-panel { padding:16px 20px; }
@@ -85,6 +98,7 @@ textarea.ui-control { height:auto; min-height:6rem; resize:vertical; }
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,.ui-button:focus-visible,.ui-control:focus-visible { outline:3px solid var(--ui-focus); outline-offset:3px; }
 .term-label { min-width:0; overflow-wrap:anywhere; }
 @media(max-width:700px) {
+ .ui-facts--compact { grid-template-columns:repeat(2,minmax(0,1fr)); }
  .app-content h1 { font-size:28px; line-height:1.35; word-break:keep-all; overflow-wrap:anywhere; }
  .ui-form-grid--two-column { grid-template-columns:minmax(0,1fr); }
  .ui-page { gap:20px; }.ui-page-header > .ui-actions { flex-basis:100%; }

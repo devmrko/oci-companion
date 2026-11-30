@@ -29,6 +29,7 @@ public class UiTerms {
    case "BUILDING" -> new Status("빌드 진행 중 (BUILDING)","info");
    case "DEPLOY_SUBMITTING" -> new Status("배포 요청 확인 중 (DEPLOY_SUBMITTING)","warning");
    case "DEPLOYING" -> new Status("배포 확인 중 (DEPLOYING)","info");
+   case "DEPLOYED" -> new Status("배포 요청됨 (DEPLOYED)","info");
    case "VERIFIED" -> new Status("버전·Ready 확인 (VERIFIED)","success");
    case "COMPLETED" -> new Status("완료 (COMPLETED)","neutral");
    case "SUCCESS" -> new Status("성공 (SUCCESS)","success");
